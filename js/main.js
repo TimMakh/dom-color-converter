@@ -1,71 +1,73 @@
-import { hexToRgb, rgbToHex } from './color.js';
+import { makeBlock } from './blocks.js';
 
-const preview = document.querySelector('#preview');
-const picker = document.querySelector('#picker');
-const hexInput = document.querySelector('#hex');
-const rInput = document.querySelector('#r');
-const gInput = document.querySelector('#g');
-const bInput = document.querySelector('#b');
-const errorText = document.querySelector('#error');
+const page = document.querySelector('#page');
+const list = document.querySelector('#list');
+const empty = document.querySelector('#empty');
+const input = document.querySelector('#text');
 
-let lock = false;
+const addTitle = document.querySelector('#add-title');
+const addText = document.querySelector('#add-text');
+const addBtn = document.querySelector('#add-btn');
+const clearBtn = document.querySelector('#clear');
 
-function showError(text) {
-  errorText.textContent = text;
+function getText() {
+  const value = input.value.trim();
+  if (value === '') {
+    return 'Пример текста';
+  }
+  return value;
 }
 
-function setColor(rgb, hex) {
-  lock = true;
-  preview.style.backgroundColor = hex;
-  picker.value = hex;
-  hexInput.value = hex;
-  rInput.value = rgb.r;
-  gInput.value = rgb.g;
-  bInput.value = rgb.b;
-  showError('');
-  lock = false;
-}
-
-function fromHex() {
-  if (lock) {
-    return;
-  }
-  const rgb = hexToRgb(hexInput.value);
-  if (!rgb) {
-    showError('HEX должен быть вида #RRGGBB');
-    return;
-  }
-  setColor(rgb, rgbToHex(rgb.r, rgb.g, rgb.b));
-}
-
-function fromRgb() {
-  if (lock) {
-    return;
-  }
-  const hex = rgbToHex(rInput.value, gInput.value, bInput.value);
-  if (!hex) {
-    showError('Числа RGB от 0 до 255');
-    return;
-  }
-  const rgb = hexToRgb(hex);
-  setColor(rgb, hex);
-}
-
-function fromPicker() {
-  if (lock) {
-    return;
-  }
-  const rgb = hexToRgb(picker.value);
-  if (rgb) {
-    setColor(rgb, picker.value);
+function updateEmpty() {
+  if (page.children.length === 0) {
+    empty.classList.remove('hidden');
+  } else {
+    empty.classList.add('hidden');
   }
 }
 
-hexInput.addEventListener('input', fromHex);
-rInput.addEventListener('input', fromRgb);
-gInput.addEventListener('input', fromRgb);
-bInput.addEventListener('input', fromRgb);
-picker.addEventListener('input', fromPicker);
+function addListItem(block) {
+  const item = document.createElement('li');
+  const label = document.createElement('span');
+  label.textContent = block.dataset.type + ' (id ' + block.dataset.id + ')';
 
-const start = hexToRgb('#3366cc');
-setColor(start, '#3366cc');
+  const remove = document.createElement('button');
+  remove.type = 'button';
+  remove.textContent = 'удалить';
+  remove.addEventListener('click', function () {
+    block.remove();
+    item.remove();
+    updateEmpty();
+  });
+
+  item.appendChild(label);
+  item.appendChild(remove);
+  list.appendChild(item);
+}
+
+function addBlock(type) {
+  const block = makeBlock(type, getText());
+  page.appendChild(block);
+  addListItem(block);
+  updateEmpty();
+}
+
+addTitle.addEventListener('click', function () {
+  addBlock('title');
+});
+
+addText.addEventListener('click', function () {
+  addBlock('text');
+});
+
+addBtn.addEventListener('click', function () {
+  addBlock('button');
+});
+
+clearBtn.addEventListener('click', function () {
+  page.textContent = '';
+  list.textContent = '';
+  updateEmpty();
+});
+
+updateEmpty();

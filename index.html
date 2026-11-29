@@ -3,46 +3,38 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Конвертер цветов</title>
+    <title>Конструктор страницы</title>
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-    <main class="page">
-      <h1>Конвертер цветов</h1>
-      <p class="about">Переводим HEX в RGB и обратно. Проект для занятий по DOM.</p>
+    <div class="wrap">
+      <h1>Конструктор блоков</h1>
+      <p class="note">Добавляем части страницы кнопками. Всё рисуется через DOM.</p>
 
-      <div id="preview" class="preview"></div>
+      <section class="panel">
+        <h2>Панель</h2>
+        <input type="text" id="text" placeholder="Текст для блока" />
 
-      <label class="row">
-        Палитра
-        <input type="color" id="picker" value="#3366cc" />
-      </label>
-
-      <section class="block">
-        <h2>HEX</h2>
-        <input type="text" id="hex" maxlength="7" placeholder="#3366cc" />
-      </section>
-
-      <section class="block">
-        <h2>RGB</h2>
-        <div class="rgb">
-          <label>
-            R
-            <input type="number" id="r" min="0" max="255" />
-          </label>
-          <label>
-            G
-            <input type="number" id="g" min="0" max="255" />
-          </label>
-          <label>
-            B
-            <input type="number" id="b" min="0" max="255" />
-          </label>
+        <div class="tools">
+          <button type="button" id="add-title">Заголовок</button>
+          <button type="button" id="add-text">Абзац</button>
+          <button type="button" id="add-btn">Кнопка</button>
         </div>
+
+        <button type="button" id="clear" class="danger">Очистить всё</button>
       </section>
 
-      <p id="error" class="error"></p>
-    </main>
+      <section class="panel">
+        <h2>Страница</h2>
+        <div id="page" class="page"></div>
+        <p id="empty" class="empty">Пока пусто — нажми кнопку сверху.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Список блоков</h2>
+        <ul id="list" class="list"></ul>
+      </section>
+    </div>
 
     <script type="module" src="js/main.js"></script>
   </body>

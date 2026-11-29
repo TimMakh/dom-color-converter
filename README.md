@@ -1,39 +1,39 @@
-# Конвертер цветов
+# Конструктор блоков
 
-Небольшой сайт для учебы: меняем цвет между форматами **HEX** и **RGB**.  
-JavaScript работает с DOM без библиотек (только `querySelector`, `addEventListener`, `textContent`, `style`).
+Учебный мини-сайт: на страницу добавляются блоки (заголовок, текст, кнопка). Элементы создаются в JavaScript через **нативный DOM**.
 
-## Ссылка на сайт
+## Демо
 
 https://timmakh.github.io/dom-color-converter/
 
-## Что делает
+## Что показывает по DOM
 
-- поле HEX и три поля R, G, B
-- при вводе в одном месте обновляются остальные
-- блок предпросмотра и стандартный `input type="color"`
+- `document.querySelector` — находим поля и контейнеры
+- `document.createElement` — создаём `div`, `h3`, `p`, `button`, `li`
+- `appendChild` — вставляем блоки на страницу и в список
+- `remove` — удаляем блок
+- `addEventListener` — клики по кнопкам
+- `classList.add` / `classList.remove` — прячем надпись «пусто»
+- `dataset` — тип блока и номер
+- `textContent` — текст без innerHTML
 
-## Технологии
-
-HTML, CSS, JavaScript (модули `import` / `export`).
-
-## Как запустить у себя
-
-В папке проекта:
+## Запуск
 
 ```
 npx serve .
 ```
 
-Потом открыть адрес из консоли (например http://localhost:3000).
+Открыть ссылку из консоли (нужен сервер из‑за модулей).
 
-## Файлы
+## Структура
 
-- `index.html` — страница
-- `css/style.css` — оформление
-- `js/color.js` — формулы перевода
-- `js/main.js` — обработка событий и DOM
+```
+index.html
+css/style.css
+js/blocks.js   — сборка одного блока
+js/main.js     — кнопки и список
+```
 
 ## Автор
 
-Tim Makh, 2025. Задание по DOM для колледжа.
+Tim Makh. Практика по DOM, колледж.
