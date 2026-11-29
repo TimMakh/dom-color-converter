@@ -1,35 +1,59 @@
-let id = 0;
+let blockCounter = 0;
 
-export function nextId() {
-  id += 1;
-  return String(id);
+const defaultText = {
+  h2: 'Новый заголовок',
+  p: 'Новый абзац текста.',
+  button: 'Нажми',
+};
+
+export function makeBlock(type) {
+  blockCounter += 1;
+
+  const wrap = document.createElement('div');
+  wrap.className = 'block';
+  wrap.dataset.type = type;
+  wrap.dataset.id = String(blockCounter);
+
+  let inner;
+  if (type === 'h2') {
+    inner = document.createElement('h2');
+    inner.textContent = defaultText.h2;
+  } else if (type === 'p') {
+    inner = document.createElement('p');
+    inner.textContent = defaultText.p;
+  } else {
+    inner = document.createElement('button');
+    inner.type = 'button';
+    inner.className = 'block-btn';
+    inner.textContent = defaultText.button;
+  }
+
+  wrap.appendChild(inner);
+  return wrap;
 }
 
-export function makeBlock(type, text) {
-  const box = document.createElement('div');
-  box.className = 'block';
-  box.dataset.type = type;
-  box.dataset.id = nextId();
-
-  if (type === 'title') {
-    const title = document.createElement('h3');
-    title.textContent = text;
-    box.appendChild(title);
+export function getBlockText(block) {
+  const child = block.firstElementChild;
+  if (!child) {
+    return '';
   }
+  return child.textContent;
+}
 
-  if (type === 'text') {
-    const paragraph = document.createElement('p');
-    paragraph.textContent = text;
-    box.appendChild(paragraph);
+export function setBlockText(block, text) {
+  const child = block.firstElementChild;
+  if (!child) {
+    return;
   }
+  child.textContent = text;
+}
 
-  if (type === 'button') {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'block-btn';
-    button.textContent = text;
-    box.appendChild(button);
+export function blockTypeLabel(type) {
+  if (type === 'h2') {
+    return 'заголовок';
   }
-
-  return box;
+  if (type === 'p') {
+    return 'текст';
+  }
+  return 'кнопка';
 }

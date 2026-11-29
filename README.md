@@ -1,21 +1,13 @@
-# Конструктор блоков
+# Конструктор страницы
 
-Учебный мини-сайт: на страницу добавляются блоки (заголовок, текст, кнопка). Элементы создаются в JavaScript через **нативный DOM**.
+Простое учебное приложение: на страницу можно накидать блоки (заголовок, текст, кнопка), выбрать блок мышкой, поменять текст или удалить.  
+Всё на **нативном DOM**: `createElement`, `appendChild`, `remove`, `replaceChildren`, `addEventListener`, `classList`, `dataset`, `textContent`.
 
 ## Демо
 
 https://timmakh.github.io/dom-color-converter/
 
-## Что показывает по DOM
-
-- `document.querySelector` — находим поля и контейнеры
-- `document.createElement` — создаём `div`, `h3`, `p`, `button`, `li`
-- `appendChild` — вставляем блоки на страницу и в список
-- `remove` — удаляем блок
-- `addEventListener` — клики по кнопкам
-- `classList.add` / `classList.remove` — прячем надпись «пусто»
-- `dataset` — тип блока и номер
-- `textContent` — текст без innerHTML
+(репозиторий пока с старым названием, внутри уже этот проект)
 
 ## Запуск
 
@@ -23,17 +15,19 @@ https://timmakh.github.io/dom-color-converter/
 npx serve .
 ```
 
-Открыть ссылку из консоли (нужен сервер из‑за модулей).
-
 ## Структура
 
-```
-index.html
-css/style.css
-js/blocks.js   — сборка одного блока
-js/main.js     — кнопки и список
-```
+| Файл | Зачем |
+|------|--------|
+| `index.html` | разметка |
+| `css/style.css` | стили |
+| `js/blocks.js` | создание блоков |
+| `js/main.js` | события и работа с DOM |
+
+## Технологии
+
+HTML, CSS, JavaScript (ES-модули). Без React, jQuery и т.п.
 
 ## Автор
 
-Tim Makh. Практика по DOM, колледж.
+Tim Makh — задание по DOM для колледжа.

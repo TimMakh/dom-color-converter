@@ -1,73 +1,86 @@
-import { makeBlock } from './blocks.js';
+import { makeBlock, getBlockText, setBlockText, blockTypeLabel } from './blocks.js';
 
-const page = document.querySelector('#page');
-const list = document.querySelector('#list');
-const empty = document.querySelector('#empty');
-const input = document.querySelector('#text');
+const canvas = document.querySelector('#canvas');
+const selectedInfo = document.querySelector('#selectedInfo');
+const editText = document.querySelector('#editText');
+const applyText = document.querySelector('#applyText');
+const deleteBlock = document.querySelector('#deleteBlock');
+const clearAll = document.querySelector('#clearAll');
+const addButtons = document.querySelectorAll('[data-add]');
 
-const addTitle = document.querySelector('#add-title');
-const addText = document.querySelector('#add-text');
-const addBtn = document.querySelector('#add-btn');
-const clearBtn = document.querySelector('#clear');
+let selected = null;
 
-function getText() {
-  const value = input.value.trim();
-  if (value === '') {
-    return 'Пример текста';
-  }
-  return value;
+function setPanelEnabled(on) {
+  editText.disabled = !on;
+  applyText.disabled = !on;
+  deleteBlock.disabled = !on;
 }
 
-function updateEmpty() {
-  if (page.children.length === 0) {
-    empty.classList.remove('hidden');
-  } else {
-    empty.classList.add('hidden');
+function clearSelection() {
+  if (selected) {
+    selected.classList.remove('block--selected');
+    selected = null;
   }
+  selectedInfo.textContent = 'Ничего не выбрано';
+  editText.value = '';
+  setPanelEnabled(false);
 }
 
-function addListItem(block) {
-  const item = document.createElement('li');
-  const label = document.createElement('span');
-  label.textContent = block.dataset.type + ' (id ' + block.dataset.id + ')';
-
-  const remove = document.createElement('button');
-  remove.type = 'button';
-  remove.textContent = 'удалить';
-  remove.addEventListener('click', function () {
-    block.remove();
-    item.remove();
-    updateEmpty();
-  });
-
-  item.appendChild(label);
-  item.appendChild(remove);
-  list.appendChild(item);
+function selectBlock(block) {
+  clearSelection();
+  selected = block;
+  selected.classList.add('block--selected');
+  const type = block.dataset.type;
+  selectedInfo.textContent = 'Выбран: ' + blockTypeLabel(type);
+  editText.value = getBlockText(block);
+  setPanelEnabled(true);
 }
 
 function addBlock(type) {
-  const block = makeBlock(type, getText());
-  page.appendChild(block);
-  addListItem(block);
-  updateEmpty();
+  const block = makeBlock(type);
+  canvas.appendChild(block);
+  selectBlock(block);
 }
 
-addTitle.addEventListener('click', function () {
-  addBlock('title');
+canvas.addEventListener('click', (event) => {
+  const block = event.target.closest('.block');
+  if (!block || !canvas.contains(block)) {
+    return;
+  }
+  selectBlock(block);
 });
 
-addText.addEventListener('click', function () {
-  addBlock('text');
+document.querySelector('.panel').addEventListener('click', (event) => {
+  const btn = event.target.closest('[data-add]');
+  if (!btn) {
+    return;
+  }
+  addBlock(btn.dataset.add);
 });
 
-addBtn.addEventListener('click', function () {
-  addBlock('button');
+applyText.addEventListener('click', () => {
+  if (!selected) {
+    return;
+  }
+  const text = editText.value.trim();
+  if (text === '') {
+    return;
+  }
+  setBlockText(selected, text);
 });
 
-clearBtn.addEventListener('click', function () {
-  page.textContent = '';
-  list.textContent = '';
-  updateEmpty();
+deleteBlock.addEventListener('click', () => {
+  if (!selected) {
+    return;
+  }
+  selected.remove();
+  clearSelection();
 });
 
-updateEmpty();
+clearAll.addEventListener('click', () => {
+  canvas.replaceChildren();
+  clearSelection();
+});
+
+addBlock('h2');
+addBlock('p');

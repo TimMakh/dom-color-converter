@@ -3,37 +3,37 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Конструктор страницы</title>
+    <title>Конструктор блоков</title>
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
     <div class="wrap">
-      <h1>Конструктор блоков</h1>
-      <p class="note">Добавляем части страницы кнопками. Всё рисуется через DOM.</p>
+      <header>
+        <h1>Конструктор страницы</h1>
+        <p>Собираем простую страницу из блоков (учебный проект по DOM).</p>
+      </header>
 
-      <section class="panel">
-        <h2>Панель</h2>
-        <input type="text" id="text" placeholder="Текст для блока" />
+      <aside class="panel">
+        <h2>Добавить блок</h2>
+        <button type="button" data-add="h2">Заголовок</button>
+        <button type="button" data-add="p">Текст</button>
+        <button type="button" data-add="button">Кнопка</button>
 
-        <div class="tools">
-          <button type="button" id="add-title">Заголовок</button>
-          <button type="button" id="add-text">Абзац</button>
-          <button type="button" id="add-btn">Кнопка</button>
-        </div>
+        <h2>Редактировать</h2>
+        <p class="note" id="selectedInfo">Ничего не выбрано</p>
+        <label class="field">
+          Текст
+          <input type="text" id="editText" disabled />
+        </label>
+        <button type="button" id="applyText" disabled>Применить текст</button>
+        <button type="button" id="deleteBlock" disabled>Удалить блок</button>
+        <button type="button" id="clearAll" class="danger">Очистить всё</button>
+      </aside>
 
-        <button type="button" id="clear" class="danger">Очистить всё</button>
-      </section>
-
-      <section class="panel">
-        <h2>Страница</h2>
-        <div id="page" class="page"></div>
-        <p id="empty" class="empty">Пока пусто — нажми кнопку сверху.</p>
-      </section>
-
-      <section class="panel">
-        <h2>Список блоков</h2>
-        <ul id="list" class="list"></ul>
-      </section>
+      <main>
+        <h2 class="main-title">Полотно</h2>
+        <div id="canvas" class="canvas"></div>
+      </main>
     </div>
 
     <script type="module" src="js/main.js"></script>
