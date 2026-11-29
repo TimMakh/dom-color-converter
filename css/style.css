@@ -1,0 +1,78 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+  color: #222;
+}
+
+.page {
+  max-width: 420px;
+  margin: 30px auto;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+h1 {
+  margin-top: 0;
+  font-size: 24px;
+}
+
+.about {
+  font-size: 14px;
+  color: #555;
+}
+
+.preview {
+  height: 100px;
+  margin: 16px 0;
+  border: 1px solid #999;
+  border-radius: 6px;
+  background: #3366cc;
+}
+
+.block {
+  margin-bottom: 16px;
+}
+
+.block h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+input[type="text"],
+input[type="number"] {
+  padding: 8px;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+.rgb {
+  display: flex;
+  gap: 10px;
+}
+
+.rgb label {
+  font-size: 14px;
+}
+
+.rgb input {
+  width: 70px;
+  display: block;
+  margin-top: 4px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.error {
+  min-height: 20px;
+  color: #c00;
+  font-size: 14px;
+}
